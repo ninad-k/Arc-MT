@@ -1,0 +1,24 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "web-mock",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["-C", "web", "exec", "vite", "dev", "--mode", "mock", "--host", "127.0.0.1", "--port", "5179", "--strictPort"],
+      "port": 5179
+    },
+    {
+      "name": "api",
+      "runtimeExecutable": "cargo",
+      "runtimeArgs": ["run", "--release", "-p", "jarvis-api"],
+      "port": 8787,
+      "url": "http://127.0.0.1:8787"
+    },
+    {
+      "name": "web-dev",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["-C", "web", "exec", "vite", "dev", "--host", "127.0.0.1", "--port", "5173", "--strictPort"],
+      "port": 5173
+    }
+  ]
+}
